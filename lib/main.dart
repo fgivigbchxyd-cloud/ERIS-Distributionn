@@ -1,3 +1,4 @@
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -33,6 +34,7 @@ class ERISApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'ERIS Distribution',
         locale: const Locale('ar'),
+      localizationsDelegates: const [GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
         supportedLocales: const [Locale('ar')],
         theme: ThemeData(
           useMaterial3: true,
