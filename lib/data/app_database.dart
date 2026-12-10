@@ -103,10 +103,14 @@ class AppDatabase {
     await audit('نقل فرد', '${person.name} إلى المحطة $newStationId');
   }
 
-  Future<void> addStation(String name) async {
+  Future<void> addStation(String name, {String notes = ''}) async {
     final db = await database;
     final max = Sqflite.firstIntValue(await db.rawQuery('SELECT COALESCE(MAX(sort_order), -1) + 1 FROM stations')) ?? 0;
-    await db.insert('stations', {'name': name.trim(), 'sort_order': max});
+    await db.insert('stations', {
+      'name': name.trim(),
+      'sort_order': max,
+      'notes': notes.trim(),
+    });
     await audit('إضافة محطة', name.trim());
   }
 

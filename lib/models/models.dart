@@ -4,15 +4,27 @@ class Station {
   final int? id;
   final String name;
   final int sortOrder;
+  final String notes;
 
-  const Station({this.id, required this.name, this.sortOrder = 0});
+  const Station({
+    this.id,
+    required this.name,
+    this.sortOrder = 0,
+    this.notes = '',
+  });
 
-  Map<String, Object?> toMap() => {'id': id, 'name': name, 'sort_order': sortOrder};
+  Map<String, Object?> toMap() => {
+        'id': id,
+        'name': name,
+        'sort_order': sortOrder,
+        'notes': notes,
+      };
 
   factory Station.fromMap(Map<String, Object?> map) => Station(
         id: map['id'] as int?,
         name: map['name'] as String,
         sortOrder: (map['sort_order'] as num?)?.toInt() ?? 0,
+        notes: (map['notes'] as String?) ?? '',
       );
 }
 

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -22,7 +24,11 @@ class ERISApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => AppProvider()..initialize(),
+      create: (_) {
+        final provider = AppProvider();
+        unawaited(provider.initialize());
+        return provider;
+      },
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'ERIS Distribution',
@@ -31,7 +37,6 @@ class ERISApp extends StatelessWidget {
         theme: ThemeData(
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF165D9A)),
-          fontFamily: 'Cairo',
           scaffoldBackgroundColor: const Color(0xFFF4F7FA),
           appBarTheme: const AppBarTheme(
             backgroundColor: Color(0xFF165D9A),
