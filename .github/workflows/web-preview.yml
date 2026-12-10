@@ -11,6 +11,7 @@ jobs:
         with:
           flutter-version: '3.27.4'
           channel: 'stable'
+      - run: flutter create . --platforms=web
       - run: flutter pub get
       - run: flutter build web --release --base-href /ERIS-Distributionn/
       - uses: actions/upload-pages-artifact@v3
